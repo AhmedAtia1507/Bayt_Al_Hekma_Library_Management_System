@@ -11,7 +11,7 @@ public abstract class LibraryItem {
     public LibraryItem(int catalogId, String title, int borrowerMemberId) {
         this.catalogId = catalogId;
         this.borrowerMemberId = borrowerMemberId;
-        this.title = title;
+        this.setTitle(title);
         numCreatedItems++;
     }
 
@@ -32,6 +32,9 @@ public abstract class LibraryItem {
     }
 
     public void setTitle(String title) {
+        if ( title.isBlank() ) {
+            return;
+        }
         this.title = title;
     }
 

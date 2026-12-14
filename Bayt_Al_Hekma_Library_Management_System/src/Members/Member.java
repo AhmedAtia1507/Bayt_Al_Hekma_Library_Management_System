@@ -4,7 +4,6 @@ public abstract class Member {
     private static int numMembers = 0;
 
     private final int membershipId;
-
     private String name;
     private int numBorrowedItems;
 
@@ -31,12 +30,11 @@ public abstract class Member {
         return name;
     }
 
-    public boolean setName(String name) {
+    public void setName(String name) {
         if ( name.isBlank() ) {
-            return false;
+            return;
         }
         this.name = name;
-        return true;
     }
 
     public int getNumBorrowedItems() {

@@ -6,12 +6,12 @@ public class DVDLibraryItem extends LibraryItem {
 
     public DVDLibraryItem(int catalogId, String title, int borrowerMemberId, double duration) {
         super(catalogId, title, borrowerMemberId);
-        this.duration = duration;
+        setDuration(duration);
     }
 
     public DVDLibraryItem(int catalogId, String title, double duration) {
         super(catalogId, title);
-        this.duration = duration;
+        setDuration(duration);
     }
 
     @Override
@@ -33,13 +33,9 @@ public class DVDLibraryItem extends LibraryItem {
         return duration;
     }
 
-    public boolean setDuration(double duration) {
+    public void setDuration(double duration) {
         if ( duration >= 0 ) {
             this.duration = duration;
-            return true;
-        }
-        else {
-            return false;
         }
     }
 }

@@ -7,24 +7,23 @@ public class BookLibraryItem extends LibraryItem {
 
     public BookLibraryItem(int catalogId, String title, int borrowerMemberId, String author) {
         super(catalogId, title, borrowerMemberId);
-        this.author = author;
+        setAuthor(author);
     }
 
     public BookLibraryItem(int catalogId, String title, String author) {
         super(catalogId, title);
-        this.author = author;
+        setAuthor(author);
     }
 
     public String getAuthor() {
         return author;
     }
 
-    public boolean setAuthor(String author) {
+    public void setAuthor(String author) {
         if ( author.isBlank() ) {
-            return false;
+            return;
         }
         this.author = author;
-        return true;
     }
 
     @Override
