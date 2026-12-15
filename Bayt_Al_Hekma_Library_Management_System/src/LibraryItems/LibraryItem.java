@@ -39,7 +39,7 @@ public abstract class LibraryItem {
     }
 
     public boolean borrowBy ( int memberId ) {
-        if ( this.isAvailable() ) {
+        if ( this.isAvailable() && ( memberId > 0 ) ) {
             this.borrowerMemberId = memberId;
             return true;
         }
