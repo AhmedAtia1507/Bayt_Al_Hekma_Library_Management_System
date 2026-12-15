@@ -1,8 +1,6 @@
 package LibraryItems;
 
 public abstract class LibraryItem {
-    private static int numCreatedItems = 0;
-
     private final int catalogId;
     private String title;
     private int borrowerMemberId;
@@ -12,15 +10,10 @@ public abstract class LibraryItem {
         this.catalogId = catalogId;
         this.borrowerMemberId = borrowerMemberId;
         this.setTitle(title);
-        numCreatedItems++;
     }
 
     public LibraryItem(int catalogId, String title) {
         this(catalogId, title, 0);
-    }
-
-    public static int getNumCreatedItems() {
-        return numCreatedItems;
     }
 
     public int getCatalogId() {

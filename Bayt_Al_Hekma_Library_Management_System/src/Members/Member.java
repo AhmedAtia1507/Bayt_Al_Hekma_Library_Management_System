@@ -1,8 +1,6 @@
 package Members;
 
 public abstract class Member {
-    private static int numMembers = 0;
-
     private final int membershipId;
     private String name;
     private int numBorrowedItems;
@@ -11,15 +9,10 @@ public abstract class Member {
         this.membershipId = membershipId;
         this.numBorrowedItems = numBorrowedItems;
         this.setName(name);
-        numMembers++;
     }
 
     public Member( int membershipId, String name ) {
         this ( membershipId, name, 0 );
-    }
-
-    public static int getNumMembers() {
-        return numMembers;
     }
 
     public int getMembershipId() {
