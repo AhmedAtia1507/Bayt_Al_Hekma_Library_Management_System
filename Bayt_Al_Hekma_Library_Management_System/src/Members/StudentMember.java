@@ -12,12 +12,16 @@ public class StudentMember extends Member {
         this.setGrade(grade);
     }
 
+    public static boolean checkValidGrade ( int grade ) {
+        return ( grade >= MIN_GRADE ) && ( grade <= MAX_GRADE );
+    }
+
     public int getGrade() {
         return grade;
     }
 
     public void setGrade(int grade) {
-        if ( ( grade >= MIN_GRADE ) && ( grade <= MAX_GRADE ) ) {
+        if ( checkValidGrade(grade) ) {
             this.grade = grade;
         }
     }

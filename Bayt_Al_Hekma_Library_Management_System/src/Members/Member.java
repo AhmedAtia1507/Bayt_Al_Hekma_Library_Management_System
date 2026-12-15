@@ -64,7 +64,7 @@ public abstract class Member {
                 "Type: " + this.getMemberType() + ", "
                + "ID: " + this.membershipId + ", "
                + "Name: " + this.name + ", "
-               + "Extra Detail: " + this.getExtraDetail() + ", "
+               + this.getExtraDetail() + ", "
                + "Held count out of the limit: " + this.numBorrowedItems + " out of " + this.getMaximumBorrowLimit()
         );
     }

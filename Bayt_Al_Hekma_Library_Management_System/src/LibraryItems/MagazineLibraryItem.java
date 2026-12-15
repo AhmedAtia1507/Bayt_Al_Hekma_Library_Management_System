@@ -9,12 +9,16 @@ public class MagazineLibraryItem extends LibraryItem {
         this.setIssueNumber(issueNumber);
     }
 
+    public static boolean checkValidIssueNumber ( int issueNumber ) {
+        return ( issueNumber > 0 );
+    }
+
     public int getIssueNumber() {
         return issueNumber;
     }
 
     public void setIssueNumber(int issueNumber) {
-        if ( issueNumber > 0 ) {
+        if ( checkValidIssueNumber(issueNumber) ) {
             this.issueNumber = issueNumber;
         }
     }

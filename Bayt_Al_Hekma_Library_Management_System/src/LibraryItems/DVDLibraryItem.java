@@ -9,6 +9,10 @@ public class DVDLibraryItem extends LibraryItem {
         setDuration(duration);
     }
 
+    public static boolean checkValidDuration ( double duration ) {
+        return ( duration > 0 );
+    }
+
     @Override
     public String getItemType() {
         return "DVD";
@@ -29,7 +33,7 @@ public class DVDLibraryItem extends LibraryItem {
     }
 
     public void setDuration(double duration) {
-        if ( duration >= 0 ) {
+        if ( checkValidDuration(duration) ) {
             this.duration = duration;
         }
     }

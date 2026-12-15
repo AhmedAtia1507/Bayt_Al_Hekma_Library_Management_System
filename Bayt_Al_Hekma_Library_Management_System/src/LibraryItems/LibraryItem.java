@@ -67,7 +67,7 @@ public abstract class LibraryItem {
             "Type: " + this.getItemType() + ", "
           + "ID: " + this.catalogId + ", "
           + "Title: " + this.title + ", "
-          + "Extra Detail: " + this.getExtraDetail() + ", "
+          + this.getExtraDetail() + ", "
           + "Available: " + this.isAvailable()
           + ( ( this.isAvailable() ) ? "" : ( ", Borrower ID: " + this.borrowerMemberId ) )
         );
