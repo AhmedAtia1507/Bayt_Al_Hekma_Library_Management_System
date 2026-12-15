@@ -147,7 +147,7 @@ public class Main {
                 newItem = new MagazineLibraryItem(newItemId, newItemTitle, newItemIssueNumber);
             }
             case 3 -> {
-                double newItemDuration = getPositiveDoubleValueFromUser( inputScanner, "Please enter the duration of the DVD: ");
+                double newItemDuration = getPositiveDoubleValueFromUser( inputScanner, "Please enter the duration of the DVD in minutes: ");
                 newItem = new DVDLibraryItem(newItemId, newItemTitle, newItemDuration);
             }
             default -> {
