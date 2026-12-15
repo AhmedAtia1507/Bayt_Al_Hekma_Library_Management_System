@@ -58,7 +58,7 @@ public abstract class LibraryItem {
         }
     }
 
-    public double calculateLateFees ( int daysLate ) {
+    public double calculateLateFee ( int daysLate ) {
         return ( daysLate * this.getDailyLateFees() );
     }
 

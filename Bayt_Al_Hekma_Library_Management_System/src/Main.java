@@ -34,7 +34,7 @@ public class Main {
                 String userInputString = inputScanner.nextLine().trim();
                 return Double.parseDouble(userInputString);
             } catch (NumberFormatException e) {
-                System.out.println("Invalid number format entered!! Please enter an integer value");
+                System.out.println("Invalid number format entered!! Please enter an valid double value");
             }
         }
     }
@@ -143,7 +143,7 @@ public class Main {
                 newItem = new BookLibraryItem(newItemId, newItemTitle, newItemAuthor);
             }
             case 2 -> {
-                int newItemIssueNumber = getPositiveIntegerValueFromUser( inputScanner, "Please enter the issue number of this magazine:", false );
+                int newItemIssueNumber = getPositiveIntegerValueFromUser( inputScanner, "Please enter the issue number of this magazine: ", false );
                 newItem = new MagazineLibraryItem(newItemId, newItemTitle, newItemIssueNumber);
             }
             case 3 -> {
@@ -180,7 +180,7 @@ public class Main {
                 newMember = new StudentMember(newMemberId, newMemberName, newStudentGrade);
             }
             case 2 -> {
-                String newTeacherDepartment = getNonBlankStringFromUser( inputScanner, "Please enter the department of the new teacher:" );
+                String newTeacherDepartment = getNonBlankStringFromUser( inputScanner, "Please enter the department of the new teacher: " );
                 newMember = new TeacherMember(newMemberId, newMemberName, newTeacherDepartment);
             }
             default -> {
@@ -218,7 +218,7 @@ public class Main {
 
         double lateFees = library.returnItem(memberId, itemId, daysLate);
         if ( !( lateFees >= -1.01 && lateFees <= -0.99 ) ) {
-            System.out.println("Item Borrowed Successfully :)");
+            System.out.println("Item Returned Successfully :)");
             System.out.printf("Late Fees: %.2f EGP", lateFees);
             System.out.println();
         }

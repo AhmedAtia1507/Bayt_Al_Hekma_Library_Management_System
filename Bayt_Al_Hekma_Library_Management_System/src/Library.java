@@ -137,7 +137,7 @@ public class Library {
 
         foundItem.returnBy(memberId);
         foundMember.removeBorrowed();
-        return foundItem.calculateLateFees(daysLate);
+        return foundItem.calculateLateFee(daysLate);
     }
 
     public void displayItems() {
