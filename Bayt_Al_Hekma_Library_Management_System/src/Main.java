@@ -163,7 +163,7 @@ public class Main {
         }
     }
 
-    public static void registerNewUser (
+    public static void registerNewMember (
             Scanner inputScanner,
             Library library
     ) {
@@ -251,7 +251,7 @@ public class Main {
 
             switch ( userChoice ) {
                 case 1 -> addNewItem(inputScanner, library);
-                case 2 -> registerNewUser(inputScanner, library);
+                case 2 -> registerNewMember(inputScanner, library);
                 case 3 -> library.displayItems();
                 case 4 -> library.displayMembers();
                 case 5 -> borrowItem(inputScanner, library);
@@ -259,6 +259,7 @@ public class Main {
                 default -> System.out.println("Invalid choice entered!! Please try again");
             }
         } while ( true );
+        
         inputScanner.close();
     }
 }
