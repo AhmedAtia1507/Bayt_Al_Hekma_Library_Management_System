@@ -59,17 +59,18 @@ public class Main {
 
     private static int getPositiveIntegerValueFromUser (
             Scanner inputScanner,
-            String inputMessage
+            String inputMessage,
+            boolean isZeroValid
     ) {
         int userInput;
         while ( true ) {
             userInput = getIntegerValueFromUser(inputScanner, inputMessage);
 
-            if ( userInput <= 0 ) {
-                System.out.println( "Invalid Number Entered!!! Must be a positive value. Please try again" );
+            if ( userInput > 0 || ( isZeroValid && userInput == 0 ) ) {
+                return userInput;
             }
             else {
-                return userInput;
+                System.out.println( "Invalid numeric value entered!!! Please try again." );
             }
         }
     }
@@ -78,7 +79,7 @@ public class Main {
     ) {
         int inputGrade;
         while ( true ) {
-            inputGrade = getPositiveIntegerValueFromUser(inputScanner, "Please enter the student's grade: ");
+            inputGrade = getPositiveIntegerValueFromUser(inputScanner, "Please enter the student's grade: ", false);
 
             if ( StudentMember.checkValidGrade(inputGrade) ) {
                 return inputGrade;
@@ -131,7 +132,7 @@ public class Main {
     ) {
         int userItemTypeChoice = getUserTypeChoice(inputScanner, "library item", new String[]{ "Book", "Magazine", "DVD" });
 
-        int newItemId = getPositiveIntegerValueFromUser(inputScanner, "Please enter the ID for the new library item: ");
+        int newItemId = getPositiveIntegerValueFromUser(inputScanner, "Please enter the ID for the new library item: ", false);
 
         String newItemTitle = getNonBlankStringFromUser(inputScanner, "Please enter the title of the new item: ");
 
@@ -142,7 +143,7 @@ public class Main {
                 newItem = new BookLibraryItem(newItemId, newItemTitle, newItemAuthor);
             }
             case 2 -> {
-                int newItemIssueNumber = getPositiveIntegerValueFromUser( inputScanner, "Please enter the issue number of this magazine:" );
+                int newItemIssueNumber = getPositiveIntegerValueFromUser( inputScanner, "Please enter the issue number of this magazine:", false );
                 newItem = new MagazineLibraryItem(newItemId, newItemTitle, newItemIssueNumber);
             }
             case 3 -> {
@@ -168,7 +169,7 @@ public class Main {
     ) {
         int userItemTypeChoice = getUserTypeChoice(inputScanner, "member", new String[]{ "Student", "Teacher" });
 
-        int newMemberId = getPositiveIntegerValueFromUser(inputScanner, "Please enter the ID for the new member: ");
+        int newMemberId = getPositiveIntegerValueFromUser(inputScanner, "Please enter the ID for the new member: ", false );
 
         String newMemberName = getNonBlankStringFromUser(inputScanner, "Please enter the name of the new member: ");
 
@@ -199,8 +200,8 @@ public class Main {
             Scanner inputScanner,
             Library library
     ) {
-        int memberId = getPositiveIntegerValueFromUser(inputScanner, "Please enter the ID of member who wants to borrow: ");
-        int itemId = getPositiveIntegerValueFromUser(inputScanner, "Please enter the ID of the item to be borrowed: ");
+        int memberId = getPositiveIntegerValueFromUser(inputScanner, "Please enter the ID of member who wants to borrow: ", false);
+        int itemId = getPositiveIntegerValueFromUser(inputScanner, "Please enter the ID of the item to be borrowed: ", false);
 
         if ( library.borrowItem(memberId, itemId) ) {
             System.out.println("Item Borrowed Successfully :)");
@@ -211,14 +212,14 @@ public class Main {
             Scanner inputScanner,
             Library library
     ) {
-        int memberId = getPositiveIntegerValueFromUser(inputScanner, "Please enter the ID of member who wants to return the borrowed item: ");
-        int itemId = getPositiveIntegerValueFromUser(inputScanner, "Please enter the ID of the item to be returned: ");
-        int daysLate = getPositiveIntegerValueFromUser(inputScanner, "Please enter the number of days late from the return date: ");
+        int memberId = getPositiveIntegerValueFromUser(inputScanner, "Please enter the ID of member who wants to return the borrowed item: ", false);
+        int itemId = getPositiveIntegerValueFromUser(inputScanner, "Please enter the ID of the item to be returned: ", false);
+        int daysLate = getPositiveIntegerValueFromUser(inputScanner, "Please enter the number of days late from the return date: ", true);
 
         double lateFees = library.returnItem(memberId, itemId, daysLate);
-        if ( lateFees != -1 ) {
+        if ( lateFees >= -1.01 && lateFees <= -0.99 ) {
             System.out.println("Item Borrowed Successfully :)");
-            System.out.println("Late Fees: " + lateFees + " EGP");
+            System.out.printf("Late Fees: %.2f EGP", lateFees);
         }
     }
 
