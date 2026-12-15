@@ -217,9 +217,10 @@ public class Main {
         int daysLate = getPositiveIntegerValueFromUser(inputScanner, "Please enter the number of days late from the return date: ", true);
 
         double lateFees = library.returnItem(memberId, itemId, daysLate);
-        if ( lateFees >= -1.01 && lateFees <= -0.99 ) {
+        if ( !( lateFees >= -1.01 && lateFees <= -0.99 ) ) {
             System.out.println("Item Borrowed Successfully :)");
             System.out.printf("Late Fees: %.2f EGP", lateFees);
+            System.out.println();
         }
     }
 
