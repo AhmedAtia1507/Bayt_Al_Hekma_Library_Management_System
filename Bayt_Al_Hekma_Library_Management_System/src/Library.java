@@ -21,7 +21,7 @@ public class Library {
             System.out.println( "Sorry!! Library is full with items" );
             return false;
         }
-        if ( newItem.getTitle().isBlank() ) {
+        if ( newItem.getTitle() == null || newItem.getTitle().isBlank() ) {
             System.out.println( "Invalid item entered!!! Library item must have a non-blank title" );
             return false;
         }
@@ -48,7 +48,7 @@ public class Library {
             System.out.println( "Sorry!! Library is full with registered members" );
             return false;
         }
-        if ( newMember.getName().isBlank() ) {
+        if ( newMember.getName() == null || newMember.getName().isBlank() ) {
             System.out.println( "Invalid member entered!!! Member entered must have a non-blank name" );
             return false;
         }

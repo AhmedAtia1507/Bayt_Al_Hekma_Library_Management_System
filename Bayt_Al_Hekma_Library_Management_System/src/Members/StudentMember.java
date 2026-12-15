@@ -7,11 +7,6 @@ public class StudentMember extends Member {
 
     private int grade;
 
-    public StudentMember(int membershipId, String name, int numBorrowedItems, int grade) {
-        super(membershipId, name, numBorrowedItems);
-        this.setGrade(grade);
-    }
-
     public StudentMember(int membershipId, String name, int grade) {
         super(membershipId, name);
         this.setGrade(grade);
@@ -22,7 +17,7 @@ public class StudentMember extends Member {
     }
 
     public void setGrade(int grade) {
-        if ( ( this.grade >= MIN_GRADE ) && ( this.grade <= MAX_GRADE ) ) {
+        if ( ( grade >= MIN_GRADE ) && ( grade <= MAX_GRADE ) ) {
             this.grade = grade;
         }
     }

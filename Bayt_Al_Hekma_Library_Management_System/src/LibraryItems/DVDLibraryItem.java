@@ -1,13 +1,8 @@
 package LibraryItems;
 
 public class DVDLibraryItem extends LibraryItem {
-    public static final double DAILY_LATE_FEES = 1.0;
+    private static final double DAILY_LATE_FEES = 1.0;
     private double duration;
-
-    public DVDLibraryItem(int catalogId, String title, int borrowerMemberId, double duration) {
-        super(catalogId, title, borrowerMemberId);
-        setDuration(duration);
-    }
 
     public DVDLibraryItem(int catalogId, String title, double duration) {
         super(catalogId, title);

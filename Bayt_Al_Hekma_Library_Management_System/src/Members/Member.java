@@ -5,14 +5,10 @@ public abstract class Member {
     private String name;
     private int numBorrowedItems;
 
-    public Member(int membershipId, String name, int numBorrowedItems) {
-        this.membershipId = membershipId;
-        this.numBorrowedItems = numBorrowedItems;
-        this.setName(name);
-    }
-
     public Member( int membershipId, String name ) {
-        this ( membershipId, name, 0 );
+        this.membershipId = membershipId;
+        this.numBorrowedItems = 0;
+        this.setName(name);
     }
 
     public int getMembershipId() {

@@ -4,11 +4,6 @@ public class TeacherMember extends Member {
     private static final int MAX_BORROWING_LIMIT = 5;
     private String department;
 
-    public TeacherMember(int membershipId, String name, int numBorrowedItems, String department) {
-        super(membershipId, name, numBorrowedItems);
-        setDepartment(department);
-    }
-
     public TeacherMember(int membershipId, String name, String department) {
         super(membershipId, name);
         setDepartment(department);

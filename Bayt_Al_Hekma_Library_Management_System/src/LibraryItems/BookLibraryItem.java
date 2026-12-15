@@ -1,14 +1,9 @@
 package LibraryItems;
 
 public class BookLibraryItem extends LibraryItem {
-    public static final double DAILY_LATE_FEES = 0.5;
+    private static final double DAILY_LATE_FEES = 0.5;
 
     private String author;
-
-    public BookLibraryItem(int catalogId, String title, int borrowerMemberId, String author) {
-        super(catalogId, title, borrowerMemberId);
-        setAuthor(author);
-    }
 
     public BookLibraryItem(int catalogId, String title, String author) {
         super(catalogId, title);

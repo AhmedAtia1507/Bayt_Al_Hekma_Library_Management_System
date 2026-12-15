@@ -5,15 +5,10 @@ public abstract class LibraryItem {
     private String title;
     private int borrowerMemberId;
 
-
-    public LibraryItem(int catalogId, String title, int borrowerMemberId) {
-        this.catalogId = catalogId;
-        this.borrowerMemberId = borrowerMemberId;
-        this.setTitle(title);
-    }
-
     public LibraryItem(int catalogId, String title) {
-        this(catalogId, title, 0);
+        this.catalogId = catalogId;
+        this.borrowerMemberId = 0;
+        this.setTitle(title);
     }
 
     public int getCatalogId() {
