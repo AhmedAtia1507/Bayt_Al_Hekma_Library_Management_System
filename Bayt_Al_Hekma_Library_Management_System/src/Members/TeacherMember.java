@@ -14,7 +14,7 @@ public class TeacherMember extends Member {
     }
 
     public void setDepartment(String department) {
-        if ( department.isBlank() ) {
+        if ( department == null || department.isBlank() ) {
             return;
         }
         this.department = department;

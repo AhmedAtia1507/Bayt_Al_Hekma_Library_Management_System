@@ -20,7 +20,7 @@ public abstract class LibraryItem {
     }
 
     public void setTitle(String title) {
-        if ( title.isBlank() ) {
+        if ( title == null || title.isBlank() ) {
             return;
         }
         this.title = title;

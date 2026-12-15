@@ -20,7 +20,7 @@ public abstract class Member {
     }
 
     public void setName(String name) {
-        if ( name.isBlank() ) {
+        if ( name == null || name.isBlank() ) {
             return;
         }
         this.name = name;

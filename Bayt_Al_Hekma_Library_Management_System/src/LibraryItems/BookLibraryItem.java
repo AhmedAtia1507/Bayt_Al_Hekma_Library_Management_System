@@ -15,7 +15,7 @@ public class BookLibraryItem extends LibraryItem {
     }
 
     public void setAuthor(String author) {
-        if ( author.isBlank() ) {
+        if ( author == null || author.isBlank() ) {
             return;
         }
         this.author = author;
