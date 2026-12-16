@@ -35,4 +35,9 @@ public class BookLibraryItem extends LibraryItem {
     public String getExtraDetail() {
         return ( "Author: " + this.author );
     }
+
+    @Override
+    public boolean checkInvalidExtraDetail() {
+        return ( this.author == null || this.author.isBlank() );
+    }
 }

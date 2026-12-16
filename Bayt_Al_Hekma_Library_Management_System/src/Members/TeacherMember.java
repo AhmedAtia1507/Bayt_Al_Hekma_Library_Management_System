@@ -34,4 +34,9 @@ public class TeacherMember extends Member {
     public String getMemberType() {
         return "Teacher";
     }
+
+    @Override
+    public boolean checkInvalidExtraDetail() {
+        return (this.department == null) || (this.department.isBlank());
+    }
 }

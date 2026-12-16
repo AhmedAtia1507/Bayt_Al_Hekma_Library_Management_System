@@ -37,4 +37,9 @@ public class DVDLibraryItem extends LibraryItem {
             this.duration = duration;
         }
     }
+
+    @Override
+    public boolean checkInvalidExtraDetail() {
+        return !checkValidDuration(this.duration);
+    }
 }

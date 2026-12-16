@@ -40,4 +40,9 @@ public class StudentMember extends Member {
     public String getMemberType() {
         return "Student";
     }
+
+    @Override
+    public boolean checkInvalidExtraDetail() {
+        return !checkValidGrade(this.grade);
+    }
 }

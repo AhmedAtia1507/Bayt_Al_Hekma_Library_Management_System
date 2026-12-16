@@ -33,6 +33,11 @@ public class Library {
             System.out.println( "Invalid item entered!! Item entered must have a positive catalog ID");
             return false;
         }
+        if ( newItem.checkInvalidExtraDetail() ) {
+            System.out.println( "Invalid item entered!! Check the item's extra details" );
+            return false;
+        }
+
         if ( this.findItem ( newItem.getCatalogId() ) != null ) {
             System.out.println( "Sorry!! This item is already in our system" );
             return false;
@@ -58,6 +63,10 @@ public class Library {
         }
         if ( newMember.getMembershipId() <= 0 ) {
             System.out.println( "Invalid member entered!! Member entered must have a positive membership ID");
+            return false;
+        }
+        if ( newMember.checkInvalidExtraDetail() ) {
+            System.out.println( "Invalid member entered!! Please check the extra detail of this member" );
             return false;
         }
         if ( this.findMember( newMember.getMembershipId() ) != null ) {

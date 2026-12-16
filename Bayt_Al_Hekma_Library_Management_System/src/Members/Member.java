@@ -32,6 +32,7 @@ public abstract class Member {
 
     public abstract int getMaximumBorrowLimit();
     public abstract String getMemberType();
+    public abstract boolean checkInvalidExtraDetail();
 
     public String getExtraDetail() {
         return "";

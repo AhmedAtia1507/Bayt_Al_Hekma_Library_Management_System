@@ -33,6 +33,7 @@ public abstract class LibraryItem {
     public abstract String getItemType();
     public abstract double getDailyLateFees();
     public abstract String getExtraDetail();
+    public abstract boolean checkInvalidExtraDetail();
 
     public boolean isAvailable() {
         return ( this.borrowerMemberId == 0 );

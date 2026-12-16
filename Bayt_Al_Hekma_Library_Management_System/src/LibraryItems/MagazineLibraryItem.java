@@ -37,4 +37,9 @@ public class MagazineLibraryItem extends LibraryItem {
     public String getExtraDetail() {
         return ( "Issue: " + this.issueNumber );
     }
+
+    @Override
+    public boolean checkInvalidExtraDetail() {
+        return !checkValidIssueNumber(this.issueNumber);
+    }
 }
